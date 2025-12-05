@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Party Supplies and Decorations</title>
+     <link rel="stylesheet" href="style.css">
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+</head>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="one-text">One</span>
+            <span class="event-text">Event</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" >Home</a>
+            <a href="venue.html" class="active">Venue</a>
+            <a href="suppliers.html">Suppliers</a>
+            <a href="media.html">Media</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html" class="signup">Sign Up</a>
+        </div>
+    </nav>
+    <div class="venue-header-bg">
+    <div class="venue-header-overlay">
+      <h1 class="venues-title">Our Wedding Venues</h1>
+      <div class="venue-search-row">
+        <!-- Main Search Dropdowns -->
+        <div class="custom-dropdown" id="categoryDropdown">
+          <button class="dropdown-btn" onclick="toggleDropdown('categoryDropdown')">
+            <span id="selectedCategory">Select Category</span>
+            <span class="dropdown-arrow">&#9660;</span>
+          </button>
+          <div class="dropdown-list">
+            <div class="dropdown-title">Select Category</div>
+            <ul>
+              <li onclick="selectOption('categoryDropdown', 'Decorators')">Decorators</li>
+              <li onclick="selectOption('categoryDropdown', 'Venue Planners')">Venue Planners</li>
+              <li onclick="selectOption('categoryDropdown', 'Choreographers')">Choreographers</li>
+              <li onclick="selectOption('categoryDropdown', 'Makeup Artist')">Makeup Artist</li>
+              <li onclick="selectOption('categoryDropdown', 'Bar Services')">Bar Services</li>
+              <li onclick="selectOption('categoryDropdown', 'Designers')">Designers</li>
+              <li onclick="selectOption('categoryDropdown', 'Celebrant')">Celebrant</li>
+              <li onclick="selectOption('categoryDropdown', 'Honeymoon')">Honeymoon</li>
+              <li onclick="selectOption('categoryDropdown', 'Photographer')">Photographer</li>
+              <li onclick="selectOption('categoryDropdown', 'Viedographer')">Viedographer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="custom-dropdown" id="locationDropdown">
+          <button class="dropdown-btn" onclick="toggleDropdown('locationDropdown')">
+            <span id="selectedLocation">Select Location</span>
+            <span class="dropdown-arrow">&#9660;</span>
+          </button>
+          <div class="dropdown-list">
+            <div class="dropdown-title">Select Location</div>
+            <ul>
+              <li onclick="selectOption('locationDropdown', 'Chennai')">Chennai</li>
+              <li onclick="selectOption('locationDropdown', 'Mumbai')">Mumbai</li>
+              <li onclick="selectOption('locationDropdown', 'Madurai')">Madurai</li>
+              <li onclick="selectOption('locationDropdown', 'Delhi')">Delhi</li>
+              <li onclick="selectOption('locationDropdown', 'Dubai')">Dubai</li>
+              <li onclick="selectOption('locationDropdown', 'Kanniyakumari')">Kanniyakumari</li>
+              <li onclick="selectOption('locationDropdown', 'Tirunelveli')">Tirunelveli</li>
+              <li onclick="selectOption('locationDropdown', 'Bangaloure')">Bangaloure</li>
+              <li onclick="selectOption('locationDropdown', 'Tiruvananthapuram')">Tiruvananthapuram</li>
+              <li onclick="selectOption('locationDropdown', 'Kochi')">Kochi</li>
+            </ul>
+          </div>
+        </div>
+        <button class="venue-search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+  <!-- Separate Section for venue-filters-row -->
+  <section class="venue-filters-section">
+    <div class="venue-filters-row">
+      <div class="custom-dropdown" id="guestsDropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('guestsDropdown')">
+          <span id="selectedGuests">No. of Guests</span>
+          <span class="dropdown-arrow">&#9660;</span>
+        </button>
+        <div class="dropdown-list">
+          <ul>
+            <li onclick="selectOption('guestsDropdown', '100 and Above')">100 and Above</li>
+            <li onclick="selectOption('guestsDropdown', '500 and Above')">500 and Above</li>
+            <li onclick="selectOption('guestsDropdown', '1000 and Above')">1000 and Above</li>
+            <li onclick="selectOption('guestsDropdown', '1500 and Above')">1500 and Above</li>
+          </ul>
+        </div>
+      </div>
+      <div class="custom-dropdown" id="venueTypeDropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('venueTypeDropdown')">
+          <span id="selectedVenueType">Venue Type</span>
+          <span class="dropdown-arrow">&#9660;</span>
+        </button>
+        <div class="dropdown-list">
+          <ul>
+            <li onclick="selectOption('venueTypeDropdown', 'House')">House of Worship</li>
+            <li onclick="selectOption('venueTypeDropdown', 'Parks')">Parks</li>
+            <li onclick="selectOption('venueTypeDropdown', 'Farm')">Farmhouses</li>
+             <li onclick="selectOption('venueTypeDropdown', 'Hotel')">Hotels</li>
+              <li onclick="selectOption('venueTypeDropdown', 'Country')">Country Club</li>
+               <li onclick="selectOption('venueTypeDropdown', 'Clubs')">Clubs</li>
+                <li onclick="selectOption('venueTypeDropdown', 'Barns')">Barns</li>
+                 <li onclick="selectOption('venueTypeDropdown', 'Restaurant')">Restaurants</li>
+          </ul>
+        </div>
+      </div>
+      <div class="custom-dropdown" id="spacePrefDropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('spacePrefDropdown')">
+          <span id="selectedSpacePref">Space Preference</span>
+          <span class="dropdown-arrow">&#9660;</span>
+        </button>
+        <div class="dropdown-list">
+          <ul>
+            <li onclick="selectOption('spacePrefDropdown', 'Main Hall')">Indoor</li>
+            <li onclick="selectOption('spacePrefDropdown', 'Open Lawn')">Outdoor</li>
+            <li onclick="selectOption('spacePrefDropdown', 'Pool Side')">Lawn</li>
+            <li onclick="selectOption('spacePrefDropdown', 'Terrace')">Terrace</li>
+          </ul>
+        </div>
+      </div>
+      <div class="custom-dropdown" id="ratingDropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown('ratingDropdown')">
+          <span id="selectedRating">Rating</span>
+          <span class="dropdown-arrow">&#9660;</span>
+        </button>
+        <div class="dropdown-list">
+          <ul>
+            <li onclick="selectOption('ratingDropdown', '3 Star')">5 Star Rating</li>
+            <li onclick="selectOption('ratingDropdown', '4 Star')">4 Star Rating</li>
+            <li onclick="selectOption('ratingDropdown', '5 Star')">3 Star Rating</li>
+             <li onclick="selectOption('ratingDropdown', '5 Star')">2 Star Rating</li>
+              <li onclick="selectOption('ratingDropdown', '5 Star')">1 Star Rating</li>
+          </ul>
+        </div>
+      </div>
+      <button class="venue-search-btn venue-search-btn-2">Search</button>
+    </div>
+  </section>
+  <script>
+    // Dropdown open/close
+    function toggleDropdown(id) {
+      closeAllDropdowns();
+      const dropdown = document.getElementById(id);
+      dropdown.classList.toggle('open');
+    }
+    function selectOption(dropdownId, value) {
+      const dropdown = document.getElementById(dropdownId);
+      dropdown.querySelector('.dropdown-btn span').textContent = value;
+      dropdown.classList.remove('open');
+    }
+    function closeAllDropdowns() {
+      document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
+    }
+    document.addEventListener('click', function(e) {
+      // Close dropdown if not clicked internally
+      if (!e.target.closest('.custom-dropdown')) {
+        closeAllDropdowns();
+      }
+    });
+  </script>
+  <div class="venue-section">
+  <div class="venue-section-header">
+    <h2>Wedding Venues</h2>
+    <span class="venue-view-all">View All (22)</span>
+  </div>
+  <div class="venue-cards-row">
+    <!-- Venue Card 1 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6.png" alt="ASD Venue, Chennai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">ASD Venue , Chennai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 2 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-1.png" alt="CVY Venue, Chennai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">CVY Venue, Chennai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 3 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-2.png" alt="KLM Venue, Chennai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">KLM Venue, Chennai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 4 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-3.png" alt="EC RESORT, Kanniya Kumari">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">EC RESORT, Kanniya Kumari</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 5 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-4.png" alt="FGT RESORT, Madurai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">FGT RESORT, Madurai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 6 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-5.png" alt="LO RESORT, Madurai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">LO RESORT, Madurai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 7 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-6.png" alt="REM RESORT, Mumbai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">REM RESORT, Mumbai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 8 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-7.png" alt="VBG RESORT, Mumbai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">VBG RESORT, Mumbai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 9 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-8.png" alt="MNB RESORT, DUBAI">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">MNB RESORT, <b>DUBAI</b></div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 10 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle Moon.png" alt="LOE RESORT, Delhi">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">LOE RESORT, Delhi</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 11 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-9.png" alt="SIM RESORT, Chennai">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">SIM RESORT, Chennai</div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+    <!-- Venue Card 12 -->
+    <div class="venue-card">
+      <div class="venue-card-img">
+        <img src="Rectangle 6-10.png" alt="SFF RESORT, DUBAI">
+        <span class="venue-explore">Explore</span>
+      </div>
+      <div class="venue-card-title">SFF RESORT, <b>DUBAI</b></div>
+      <div class="venue-card-rating">
+        <span class="stars">★★★★★</span> <span class="rating-bold">5</span> <span class="rating-total">(22)</span>
+      </div>
+      <div class="venue-card-guests">Upto 500 Guests</div>
+    </div>
+  </div>
+</div>
+<div class="feature-card">
+  <div class="feature-img">
+    <img src="bride women.png" alt="Feedback Section">
+  </div>
+  <div class="feature-content">
+    <h2>Yours Dreams, Our Dreams...</h2>
+    <p>
+      We love to hear from our precious users. For any feedback or queries simply write in to
+    </p>
+    <button class="feature-btn">View</button>
+  </div>
+</div>
+<!-- Footer section (Image 4) -->
+<footer class="site-footer">
+  <div class="footer-logo-social">
+    <div class="footer-logo">
+      <span class="one-logo-gradient">O</span><span class="one-logo-pink">ne</span>
+      <div class="footer-event-black">Event</div>
+    </div>
+    <div class="footer-social">
+      <div class="footer-social-title">Social Media</div>
+      <div class="footer-social-icons">
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/facebook--v1.png"/></a>
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/twitter--v1.png"/></a>
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/linkedin.png"/></a>
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/instagram-new.png"/></a>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span class="credit-muted">Made wit love by </span>
+      <a href="#" class="credit-link">thecreation.design</a>
+    </div>
+  </div>
+
+  <div class="footer-links-list">
+    <div class="footer-col">
+      <div class="footer-heading">Venues</div>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Suppliers</div>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Quick Links</div>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms & Conditions</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Newsletter</div>
+      <ul>
+        <li>Subscribe To Get Latest Media Updates</li>
+        <li>
+          <button class="live-chat-btn" onclick="window.location.href='live-chat.html'">Live Chat</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+    
+</body>
+</html>

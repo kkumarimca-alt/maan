@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Party Supllies and Decorations</title>
+    <link rel="stylesheet" href="style.css">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+</head>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="one-text">One</span>
+            <span class="event-text">Event</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="venue.html">Venue</a>
+            <a href="suppliers.html">Suppliers</a>
+            <a href="media.html">Media</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html" class="signup">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Your Wedding, Your Way</h1>
+        <div class="search-bar">
+            <div class="dropdown" id="categoryDropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown('category')">
+                    <span id="categoryText">Select Category</span>
+                    <span class="arrow">&#9660;</span>
+                </button>
+                <div class="dropdown-content" id="categoryList">
+                    <div class="dropdown-title">Select Category</div>
+                    <div class="dropdown-divider"></div>
+                    <div onclick="selectItem('category', 'Decorators')">Decorators</div>
+                    <div onclick="selectItem('category', 'Venue Planners')">Venue Planners</div>
+                    <div onclick="selectItem('category', 'Choreographers')">Choreographers</div>
+                    <div onclick="selectItem('category', 'Makeup Artist')">Makeup Artist</div>
+                    <div onclick="selectItem('category', 'Bar Services')">Bar Services</div>
+                    <div onclick="selectItem('category', 'Designers')">Designers</div>
+                    <div onclick="selectItem('category', 'Celebrant')">Celebrant</div>
+                    <div onclick="selectItem('category', 'Honeymoon')">Honeymoon</div>
+                    <div onclick="selectItem('category', 'Photographer')">Photographer</div>
+                    <div onclick="selectItem('category', 'Viedographer')">Viedographer</div>
+                </div>
+            </div>
+            <div class="dropdown" id="locationDropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown('location')">
+                    <span id="locationText">Select Location</span>
+                    <span class="arrow">&#9660;</span>
+                </button>
+                <div class="dropdown-content" id="locationList">
+                    <div class="dropdown-title">Select Location</div>
+                    <div class="dropdown-divider"></div>
+                    <div onclick="selectItem('location', 'Chennai')">Chennai</div>
+                    <div onclick="selectItem('location', 'Mumbai')">Mumbai</div>
+                    <div onclick="selectItem('location', 'Madurai')">Madurai</div>
+                    <div onclick="selectItem('location', 'Delhi')">Delhi</div>
+                    <div onclick="selectItem('location', 'Dubai')">Dubai</div>
+                    <div onclick="selectItem('location', 'Kanniyakumari')">Kanniyakumari</div>
+                    <div onclick="selectItem('location', 'Tirunelveli')">Tirunelveli</div>
+                    <div onclick="selectItem('location', 'Bangalore')">Bangalore</div>
+                    <div onclick="selectItem('location', 'Tiruvananthapuram')">Tiruvananthapuram</div>
+                    <div onclick="selectItem('location', 'Kochi')">Kochi</div>
+                </div>
+            </div>
+            <button class="search-btn">Search</button>
+        </div>
+    </div>
+    <script>
+        function toggleDropdown(type) {
+            document.getElementById(type + 'List').classList.toggle('show');
+            // Hide other dropdown
+            if (type === 'category') {
+                document.getElementById('locationList').classList.remove('show');
+            } else {
+                document.getElementById('categoryList').classList.remove('show');
+            }
+        }
+
+        function selectItem(type, value) {
+            document.getElementById(type + 'Text').innerText = value;
+            document.getElementById(type + 'List').classList.remove('show');
+        }
+
+        // Close dropdown if click outside
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.dropdown')) {
+                document.getElementById('categoryList').classList.remove('show');
+                document.getElementById('locationList').classList.remove('show');
+            }
+        });
+    </script>
+    <div class="category-section">
+        <div class="header-row">
+            <h2>Browse By Category</h2>
+            <span class="view-ai">View AI (10)</span>
+        </div>
+        <div class="carousel-container">
+            <div id="carousel-slides" class="carousel-slides">
+                <!-- Slides go here (first set shown on load) -->
+            </div>
+            <div class="carousel-pagination">
+                <button id="prev" class="arrow-btn">&#171;</button>
+                <button class="page-btn" data-page="1">1</button>
+                <button class="page-btn" data-page="2">2</button>
+                <button class="page-btn" data-page="3">3</button>
+                <button id="next" class="arrow-btn">&#187;</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        /* eslint-disable */
+
+        // Images and category names per slide set
+        const slides = [
+            [
+                {
+                    img: 'celebrant.png', // Celebrant
+                    name: 'CELEBRANT'
+                },
+                {
+                    img: 'makeup artist.png', // Makeup Artist
+                    name: 'MAKEUP ARTIST'
+                },
+                {
+                    img: 'wedding venue.png', // Wedding Venue
+                    name: 'WEDDING VENUE'
+                },
+                {
+                    img: 'decorators.png', // Decorators
+                    name: 'DECORATORS'
+                }
+            ],
+            [
+                {
+                    img: 'image 1.png', // Destination Weddings
+                    name: 'DESTINATION WEDDINGS'
+                },
+                {
+                    img: 'image 2.png', // Honeymoon & Travel Wedding
+                    name: 'HONEYMOON & TRAVEL WEDDING'
+                },
+                {
+                    img: 'image 3.png', // Videographers Wedding
+                    name: 'VIDEOGRAPHERS WEDDING'
+                },
+                {
+                    img: 'celebrant.png', // Celebrant
+                    name: 'CELEBRANT'
+                }
+            ]
+        ];
+
+
+        let currentPage = 0;
+
+        function renderSlides(page) {
+            const container = document.getElementById('carousel-slides');
+            container.innerHTML = '';
+            slides[page].forEach(item => {
+                const slideEl = document.createElement('div');
+                slideEl.className = 'category-slide';
+                slideEl.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="category-label">${item.name}</div>
+        `;
+                container.appendChild(slideEl);
+            });
+            // Set active pagination button
+            document.querySelectorAll('.page-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.page-btn[data-page="${page + 1}"]`).classList.add('active');
+        }
+
+        function gotoPage(page) {
+            if (page >= 0 && page < slides.length) {
+                currentPage = page;
+                renderSlides(currentPage);
+            }
+        }
+
+        document.getElementById('prev').onclick = () => {
+            if (currentPage > 0) gotoPage(currentPage - 1);
+        };
+        document.getElementById('next').onclick = () => {
+            if (currentPage < slides.length - 1) gotoPage(currentPage + 1);
+        };
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                gotoPage(parseInt(btn.getAttribute('data-page'), 10) - 1);
+            };
+        });
+
+        // Initial render
+        renderSlides(currentPage);
+    </script>
+   <div class="carousel-container">
+        <div class="carousel-header">
+            <h2>Popular Venue</h2>
+            <a href="#" class="view-all">View All (10)</a>
+        </div>
+         
+        <div class="carousel-content-wrapper">
+            <div class="carousel-track" id="category-track">
+                <div class="category-item">
+                    <img src="celebrant.png" alt="Celebrant">
+                    <p>CELEBRANT</p>
+                </div>
+                <div class="category-item">
+                    <img src="makeup artist.png" alt="Makeup Artist">
+                    <p>MAKEUP ARTIST</p>
+                </div>
+                <div class="category-item">
+                    <img src="wedding venue.png" alt="Wedding Venue">
+                    <p>WEDDING VENUE</p>
+                </div>
+                <div class="category-item">
+                    <img src="decorators.png" alt="Decorators">
+                    <p>DECORATORS</p>
+                </div>
+
+                <div class="category-item hidden-page">
+                    <img src="image 1.png" alt="Photographer">
+                    <p>PHOTOGRAPHER</p>
+                </div>
+                <div class="category-item hidden-page">
+                    <img src="image 2.png" alt="Caterer">
+                    <p>CATERER</p>
+                </div>
+                <div class="category-item hidden-page">
+                    <img src="image 3.png" alt="Music & DJ">
+                    <p>MUSIC & DJ</p>
+                </div>
+                <div class="category-item hidden-page">
+                    <img src="celebrant.png" alt="Transport">
+                    <p>TRANSPORT</p>
+                </div>
+                
+
+                </div>
+        </div>
+       <div class="carousel-navigation">
+            <div class="pagination-arrows">
+                <button class="arrow disabled" id="prev-arrow"><i class="fas fa-angle-double-left"></i></button>
+                <span class="page-number current-page" data-page="1">1</span>
+                <span class="page-number" data-page="2">2</span>
+                <span class="page-number" data-page="3">3</span>
+                <button class="arrow" id="next-arrow"><i class="fas fa-angle-double-right"></i></button>
+            </div>
+        </div>
+
+    </div>
+       
+       <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('category-track');
+    const prevArrow = document.getElementById('prev-arrow');
+    const nextArrow = document.getElementById('next-arrow');
+    const pageNumbers = document.querySelectorAll('.page-number');
+    
+    // Total number of items visible per page
+    const itemsPerPage = 4; 
+    // All items in the track
+    const items = Array.from(track.getElementsByClassName('category-item'));
+    // Total number of pages
+    const totalPages = Math.ceil(items.length / itemsPerPage); 
+
+    let currentPage = 1;
+
+    // Function to update the visibility of items and the active page indicator
+    function updateCarousel() {
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+
+        // 1. Update Item Visibility
+        items.forEach((item, index) => {
+            if (index >= startIndex && index < endIndex) {
+                // Show items for the current page
+                item.style.display = 'block'; 
+            } else {
+                // Hide other items
+                item.style.display = 'none'; 
+            }
+        });
+
+        // 2. Update Pagination Style
+        pageNumbers.forEach(page => {
+            page.classList.remove('current-page');
+            if (parseInt(page.dataset.page) === currentPage) {
+                page.classList.add('current-page');
+            }
+        });
+
+        // 3. Update Arrow States (Disabled/Enabled)
+        prevArrow.classList.toggle('disabled', currentPage === 1);
+        nextArrow.classList.toggle('disabled', currentPage === totalPages);
+    }
+
+    // Event listener for Next Arrow
+    nextArrow.addEventListener('click', (e) => {
+        if (currentPage < totalPages) {
+            currentPage++;
+            updateCarousel();
+        }
+    });
+
+    // Event listener for Previous Arrow
+    prevArrow.addEventListener('click', (e) => {
+        if (currentPage > 1) {
+            currentPage--;
+            updateCarousel();
+        }
+    });
+
+    // Event listeners for Page Numbers
+    pageNumbers.forEach(page => {
+        page.addEventListener('click', () => {
+            const pageNum = parseInt(page.dataset.page);
+            if (pageNum !== currentPage) {
+                currentPage = pageNum;
+                updateCarousel();
+            }
+        });
+    });
+
+    // Initialize the carousel on load
+    updateCarousel();
+});
+</script>
+<div class="feature-card">
+  <div class="feature-img">
+    <img src="mrg image.png" alt="Wedding Ceremony">
+  </div>
+  <div class="feature-content">
+    <h2>Yours Dreams, Our Dreams...</h2>
+    <p>
+      The "best" wedding photography style is subjective and depends on the couple's preferences.
+    </p>
+    <button class="feature-btn">View</button>
+  </div>
+</div>
+<div class="videos-section">
+  <div class="videos-header">
+    <h2>Featured Videos</h2>
+    <span class="videos-view-all">View All (50)</span>
+  </div>
+  <div class="videos-grid">
+    <div class="video-card">
+      <img src="Wedding video image1.png" alt="Video 1">
+      <p class="video-caption">Wedding Viedo</p>
+    </div>
+    <div class="video-card">
+      <img src="wedding video image2.png" alt="Video 2">
+      <p class="video-caption">Viedo</p>
+    </div>
+    <div class="video-card">
+      <img src="wedding video image3.png" alt="Video 3">
+      <p class="video-caption">Viedo</p>
+    </div>
+    <div class="video-card">
+      <img src="wedding video image4.png" alt="Video 4">
+      <p class="video-caption">Viedo</p>
+    </div>
+    <div class="video-card">
+      <img src="wedding video image5.png" alt="Video 5">
+      <p class="video-caption">afgg</p>
+    </div>
+    <div class="video-card">
+      <img src="wedding video image6.png" alt="Video 6">
+      <p class="video-caption">ghhhj</p>
+    </div>
+    <div class="video-card">
+      <img src="wedding video image7.png" alt="Video 7">
+      <p class="video-caption">jjjjkk</p>
+    </div>
+    <div class="video-card">
+      <img src="wedding video image8.png" alt="Video 8">
+      <p class="video-caption">jjikk</p>
+    </div>
+  </div>
+</div>
+<div class="reviews-section">
+  <h2>Reviews</h2>
+  <div class="reviews-carousel">
+    <div class="review-card main-review">
+      <div class="review-avatar">
+        <img src="celin.png" alt="Reviewer Avatar">
+      </div>
+      <div class="review-text">
+        <h3>Celin</h3>
+        <p>
+          Aihole is one of the least explored architectural treasures in Karnataka, offering a wedding experience like no other amidst ancient temples and carvings.
+        </p>
+      </div>
+      <button class="nav-btn left">&lt;</button>
+      <button class="nav-btn right">&gt;</button>
+    </div>
+    <div class="review-card side-review left-side">
+      <h3 class="inactive">John</h3>
+      <p class="inactive">Aihole is one of the least explored architectural treasures in Karnataka, offering a wedding experience like no other amidst ancient temples and carvings.</p>
+    </div>
+    <div class="review-card side-review right-side">
+      <h3 class="inactive">Kamala</h3>
+      <p class="inactive">Aihole is one of the least explored architectural treasures in Karnataka, offering a wedding experience like no other amidst ancient temples and carvings.</p>
+    </div>
+  </div>
+</div>
+<!-- Footer section (Image 4) -->
+<footer class="site-footer">
+  <div class="footer-logo-social">
+    <div class="footer-logo">
+      <span class="one-logo-gradient">O</span><span class="one-logo-pink">ne</span>
+      <div class="footer-event-black">Event</div>
+    </div>
+    <div class="footer-social">
+      <div class="footer-social-title">Social Media</div>
+      <div class="footer-social-icons">
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/facebook--v1.png"/></a>
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/twitter--v1.png"/></a>
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/linkedin.png"/></a>
+        <a href="#"><img src="https://img.icons8.com/ios-filled/24/000000/instagram-new.png"/></a>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span class="credit-muted">Made wit love by </span>
+      <a href="#" class="credit-link">thecreation.design</a>
+    </div>
+  </div>
+
+  <div class="footer-links-list">
+    <div class="footer-col">
+      <div class="footer-heading">Venues</div>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Suppliers</div>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Quick Links</div>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms & Conditions</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Newsletter</div>
+      <ul>
+        <li>Subscribe To Get Latest Media Updates</li>
+        <li>
+          <button class="live-chat-btn" onclick="window.location.href='live-chat.html'">Live Chat</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+ 
+
+
+</body>
+
+</html>
